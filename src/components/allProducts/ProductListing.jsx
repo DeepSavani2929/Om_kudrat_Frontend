@@ -3,15 +3,15 @@ import { useNavigate } from "react-router";
 const ProductListing = ({ product }) => {
   const navigate = useNavigate();
 
-  const showProductDetails = (productId) => {
-    navigate(`/productDetails/${productId}`);
+  const showProductDetails = (productSlug) => {
+    navigate(`/productDetails/${productSlug}`);
   };
 
   return (
     <>
       <div
         className="flex flex-col gap-4 relative cursor-pointer"
-        onClick={() => showProductDetails(product._id)}
+        onClick={() => showProductDetails(product.productSlug)}
       >
         <div>
           <img

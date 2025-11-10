@@ -10,7 +10,7 @@ import axios from "axios";
 
 const BlogDetails = () => {
   const params = useParams();
-  const { blogId } = params;
+  const { blogSlug } = params;
   const [blogDetails, setBlogDetails] = useState({});
   const [otherBlogDetails, setOtherBlogDetails] = useState([]);
   const navigate = useNavigate();
@@ -18,12 +18,12 @@ const BlogDetails = () => {
   useEffect(() => {
     getBlogDeatils();
     otherBlogs();
-  }, [blogId]);
+  }, [blogSlug]);
 
   const getBlogDeatils = async () => {
     try {
       const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/blog/getBlog/${blogId}`
+        `${import.meta.env.VITE_API_URL}/blog/getBlog/${blogSlug}`
       );
 
       if (res.data.success) {
@@ -40,7 +40,7 @@ const BlogDetails = () => {
   const otherBlogs = async () => {
     try {
       const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/blog/getOtherBlogs/${blogId}`
+        `${import.meta.env.VITE_API_URL}/blog/getOtherBlogs/${blogSlug}`
       );
 
       if (res.data.success) {

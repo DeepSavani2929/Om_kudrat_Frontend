@@ -7,6 +7,7 @@ import { useWishlist } from "../../components/context/wishListContext";
 import axiosInstance from "../../api/axiosInstance";
 
 const ProductsChild = ({ product }) => {
+  console.log(product)
   const navigate = useNavigate();
   const { refreshWishlist, getWishListProducts, removeItemFromWishlist } =
     useWishlist();
@@ -103,7 +104,7 @@ const ProductsChild = ({ product }) => {
   return (
     <div
       className="rounded-lg flex flex-col items-start gap-2 overflow-hidden cursor-pointer duration-300 m-2 bg-white transition-shadow"
-      onClick={() => navigate(`/productDetails/${product._id}`)}
+      onClick={() => navigate(`/productDetails/${product.productSlug}`)}
     >
       <div className="h-[300px] sm:h-[350px] md:h-[388px] w-full flex items-center justify-center relative">
         <img

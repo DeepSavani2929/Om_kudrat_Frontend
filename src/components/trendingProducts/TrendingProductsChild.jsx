@@ -7,7 +7,7 @@ const TrendingProductsChild = ({ product }) => {
   return (
     <div
       className="flex flex-row  items-center gap-2 sm:gap-3 text-center sm:text-left w-full cursor-pointer"
-      onClick={() => navigate(`/productDetails/${product._id}`)}
+      onClick={() => navigate(`/productDetails/${product.productSlug}`)}
     >
       <div className=" flex  justify-start ">
         <img

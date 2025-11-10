@@ -48,7 +48,7 @@ const BlogSection = () => {
               return (
                 <div key={blog._id} className="rounded-2xl h-fit">
                   <img
-                    onClick={() => navigate(`/blogDetails/${blog._id}`)}
+                    onClick={() => navigate(`/blogDetails/${blog.blogSlug}`)}
                     className="h-[368px] w-[100%] object-cover rounded-2xl cursor-pointer"
                     src={`${import.meta.env.VITE_IMG_URL}/${blog.blogImage}`}
                     alt={blog.blogTitle}

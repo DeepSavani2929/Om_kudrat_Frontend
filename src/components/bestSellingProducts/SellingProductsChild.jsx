@@ -77,7 +77,7 @@ const SellingProductsChild = ({ product }) => {
   return (
     <div
       className="flex flex-col items-center transition-all duration-300 font-[Poppins] cursor-pointer"
-      onClick={() => navigate(`/productDetails/${product._id}`)}
+      onClick={() => navigate(`/productDetails/${product.productSlug}`)}
     >
       <div className="relative w-full h-[140px] sm:h-[160px] md:h-[180px] lg:h-[180px]   rounded-2xl overflow-hidden bg-[#F8F8F8] flex items-center justify-center">
         <img
@@ -103,7 +103,6 @@ const SellingProductsChild = ({ product }) => {
             src={arrowUp}
             alt="arrow"
             className="w-6 h-6 cursor-pointer"
-            onClick={() => navigate(`/productDetails/${productId}`)}
           />
         </div>
         <p className="text-[#018D43] text-[14px] sm:text-[16px] md:text-[18px] font-medium mt-1">

@@ -6,7 +6,7 @@ const BlogListing = ({ blog }) => {
   return (
     <div
       className="flex flex-col gap-4 relative cursor-pointer w-full sm:max-w-[350px] md:max-w-[400px] h-full bg-white"
-      onClick={() => navigate(`/blogDetails/${blog._id}`)}
+      onClick={() => navigate(`/blogDetails/${blog.blogSlug}`)}
     >
       <div className="flex-shrink-0">
         <img

@@ -122,7 +122,7 @@ const Blog = () => {
                   <div
                     key={blog._id}
                     className="flex justify-between gap-4 cursor-pointer"
-                    onClick={() => navigate(`/blogDetails/${blog._id}`)}
+                    onClick={() => navigate(`/blogDetails/${blog.blogSlug}`)}
                   >
                     <div>
                       <img

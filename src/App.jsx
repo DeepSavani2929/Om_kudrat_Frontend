@@ -50,13 +50,13 @@ function App() {
          <Route element = {<Layout/>}>
              <Route path="/" element={<Home />} />
              <Route path="/products" element={<AllProducts/>} />
-             <Route path="/productDetails/:productId" element={<ProductDetails/>} />
+             <Route path="/productDetails/:productSlug" element={<ProductDetails/>} />
              <Route path="/cartDetails" element={<CartDetails/>} />
              <Route path="/checkout" element={<Checkout/>} />
              <Route path="/placeOrder" element={<PlaceOrder/>} />
              <Route path="/wishList" element = {<WishList/>}/>  
               <Route path="/blogs" element = {<Blog/>}/>  
-               <Route path="/blogDetails/:blogId" element = {<BlogDetails/>}/>  
+               <Route path="/blogDetails/:blogSlug" element = {<BlogDetails/>}/>  
              <Route path="/faqs" element = {<Faqs/>}/>  
              <Route path = "/aboutUs" element = {<AboutUs/>}/>
              <Route path = "/contactUs" element = {<ContactUs/>}/>

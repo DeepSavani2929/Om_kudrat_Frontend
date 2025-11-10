@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import contactImg from "../../assets/images/contactImg.png";
 import star from "../../assets/images/star.png";
 import home from "../../assets/images/Home.png";
@@ -11,8 +11,71 @@ import twitter from "../../assets/images/contacttwitter.png";
 import youtube from "../../assets/images/contactyoutube.png";
 import Pulses from "../pulses/Pulses";
 import contactbg from "../../assets/images/contactbg.png";
+import axiosInstance from "../../api/axiosInstance";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const ContactUs = () => {
+  const [customerData, setCustomerData] = useState({
+    customerName: "",
+    customerEmail: "",
+    question: "",
+  });
+  const [errors, setErrors] = useState({});
+
+  const handleOnChange = (e) => {
+    customerData[e.target.name] = e.target.value;
+    console.log(customerData);
+    setCustomerData({ ...customerData });
+  };
+
+  const validateForm = () => {
+    let errorObj = {};
+
+    if (!customerData.customerName.trim()) {
+      errorObj.customerName = "Name is required";
+    }
+
+    if (!customerData.customerEmail.trim()) {
+      errorObj.customerEmail = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(customerData.customerEmail)) {
+      errorObj.customerEmail = "Enter a valid email address";
+    }
+
+    if (!customerData.question.trim()) {
+      errorObj.question = "Question is required";
+    }
+
+    setErrors(errorObj);
+    return Object.keys(errorObj).length === 0;
+  };
+
+  const handleOnSendMessage = async () => {
+    if (!validateForm()) {
+      return;
+    }
+
+    try {
+      const res = await axios.post(
+      `${import.meta.env.VITE_API_URL}/contactUs/addCustomerContactDetails`,
+        customerData
+      );
+
+      if (res.data.success) {
+        setCustomerData({
+          customerName: "",
+          customerEmail: "",
+          question: "",
+        });
+        toast.success(res.data.message);
+      } else {
+        toast.error(res.data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
   return (
     <>
       <div className="w-full">
@@ -61,40 +124,90 @@ const ContactUs = () => {
               </div>
 
               <div className="flex flex-col gap-3 sm:gap-4 font-[Poppins] font-medium text-sm text-[#404040] w-full">
-                <input
-                  type="text"
-                  placeholder="Your Name*"
-                  className="border border-[#BFC2CC] outline-none px-3 ps-4 py-2.5 rounded-full w-full"
-                />
-                <input
-                  type="text"
-                  placeholder="Your Email*"
-                  className="border border-[#BFC2CC] outline-none px-3 ps-4 py-2.5 rounded-full w-full"
-                />
+                {/* Name Input */}
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Your Name"
+                    value={customerData.customerName}
+                    name="customerName"
+                    onChange={handleOnChange}
+                    className={`border ${
+                      errors.customerName
+                        ? "border-red-500"
+                        : "border-[#BFC2CC]"
+                    } outline-none px-3 ps-4 py-2.5 rounded-full w-full`}
+                  />
+                  {errors.customerName && (
+                    <p className="text-red-500 text-sm ms-3 mt-1">
+                      {errors.customerName}
+                    </p>
+                  )}
+                </div>
 
-                <textarea
-                  placeholder="Question*"
-                  className="border border-[#BFC2CC] outline-none w-full rounded-2xl resize-none pt-3 ps-3 mb-1.5"
-                  rows={6}
-                ></textarea>
+                {/* Email Input */}
+                <div>
+                  <input
+                    type="text"
+                    name="customerEmail"
+                    value={customerData.customerEmail}
+                    onChange={handleOnChange}
+                    placeholder="Your Email"
+                    className={`border ${
+                      errors.customerEmail
+                        ? "border-red-500"
+                        : "border-[#BFC2CC]"
+                    } outline-none px-3 ps-4 py-2.5 rounded-full w-full`}
+                  />
+                  {errors.customerEmail && (
+                    <p className="text-red-500 text-sm ms-3 mt-1">
+                      {errors.customerEmail}
+                    </p>
+                  )}
+                </div>
 
-                <button className="bg-[#018D43] px-2 py-2.5 cursor-pointer text-[#FFFFFF] rounded-full w-full sm:w-[160px] lg:w-[145px] mx-auto sm:mx-0">
+                {/* Question Textarea */}
+                <div>
+                  <textarea
+                    placeholder="Question"
+                    name="question"
+                    value={customerData.question}
+                    onChange={handleOnChange}
+                    className={`border ${
+                      errors.question ? "border-red-500" : "border-[#BFC2CC]"
+                    } outline-none w-full rounded-2xl resize-none pt-3 ps-3 `}
+                    rows={6}
+                  ></textarea>
+                  {errors.question && (
+                    <p className="text-red-500 text-sm ms-3 mb-1">
+                      {errors.question}
+                    </p>
+                  )}
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  className="bg-[#018D43] px-2 py-2.5 cursor-pointer text-[#FFFFFF] rounded-full w-full sm:w-[160px] lg:w-[145px] mx-auto sm:mx-0"
+                  onClick={handleOnSendMessage}
+                >
                   Send Message
                 </button>
               </div>
             </div>
 
             <div className="w-full h-[250px] sm:h-[300px] md:h-[400px] lg:h-auto">
-              <iframe
+              
+{/* <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3552.8717249679403!2d-76.590178627328!3d39.35824558530241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c80584dc8b79eb%3A0x710774894ab8a253!2sMedStar%20Good%20Samaritan%20Hospital!5e0!3m2!1sen!2sin!4v1761480890763!5m2!1sen!2sin"
-                width="100%"
+                
+              ></iframe> */}
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.469508851559!2d72.90346701130562!3d21.2132227804013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be045838b31b7cf%3A0x51710add77cd7a88!2sHarikrushna%20Village%20Restaurant!5e0!3m2!1sen!2sin!4v1762777058507!5m2!1sen!2sin" width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="border rounded-2xl"
-              ></iframe>
+                className="border rounded-2xl"></iframe>
             </div>
           </div>
 

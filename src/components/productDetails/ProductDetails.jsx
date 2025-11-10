@@ -26,9 +26,10 @@ const ProductDetails = () => {
   const [value, setValue] = useState(0);
   const navigate = useNavigate();
   const [isLiked, setIsLiked] = useState(false);
-  const { productId } = useParams();
+  const { productSlug } = useParams();
   const { cartItems, refreshCart } = useCart();
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
+
 
   const sliderItems = [
     {
@@ -46,11 +47,10 @@ const ProductDetails = () => {
     useWishlist();
 
   useEffect(() => {
-    if (productId) {
+    if (productSlug) {
       getProductDetails();
-      checkIfInWishlist(productId);
     }
-  }, [cartItems, productId]);
+  }, [ productSlug]);
 
   useEffect(() => {
     if (!productDetails?.id) return;
@@ -64,12 +64,15 @@ const ProductDetails = () => {
       inCart: !!foundInCart,
       quantity: foundInCart ? foundInCart.quantity : 1,
     }));
+
+    checkIfInWishlist(productDetails?.id);
+
   }, [cartItems, productDetails?.id]);
 
   const getProductDetails = async () => {
     try {
       const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/products/getProduct/${productId}`
+        `${import.meta.env.VITE_API_URL}/products/getProduct/${productSlug}`
       );
 
       if (res.data.success) {
@@ -203,7 +206,7 @@ const ProductDetails = () => {
     }
   };
 
-  const handleAddToWishList = async () => {
+  const handleAddToWishList = async (productId) => {
     try {
       if (isLiked) {
         await removeItemFromWishlist(productId);
@@ -245,7 +248,7 @@ const ProductDetails = () => {
 
           <div className="mt-[80px]">
             <div className="flex flex-col lg:flex-row lg:gap-18 lg:items-stretch">
-              {/* LEFT SIDE - IMAGE SWIPER */}
+           
               <div className="w-full lg:w-[50%] flex items-stretch">
                 <Swiper
                   style={{
